@@ -50,6 +50,10 @@ app.use((req, res, next) => {
 
 app.use('/', arbolesRouter);
 
+app.get('/ping', (req, res) => {
+  res.send('Pong');
+});
+
 app.use((req, res) => {
   res.status(404).render('404', { titulo: 'Página no encontrada', noindex: true });
 });
