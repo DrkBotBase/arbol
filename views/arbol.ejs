@@ -1,0 +1,327 @@
+<%- include('partials/head') %>
+
+<div class="vista-arbol">
+  <header class="vista-cabecera">
+    <div>
+      <p class="eyebrow">El árbol de</p>
+      <h1><%= arbol.nombre %></h1>
+    </div>
+    <p class="vista-cuenta">
+      <%= arbol.regalos.length %>
+      <%= arbol.regalos.length === 1 ? 'regalo' : 'regalos' %> bajo el árbol
+    </p>
+  </header>
+
+  <section class="escena-arbol" aria-label="Árbol de Navidad en 3D">
+    <div
+      class="escena escena-vista"
+      id="escena"
+      data-slug="<%= arbol.slug %>"
+      data-abierto="<%= contenidoAbierto ? 'true' : 'false' %>"
+      data-dueno="<%= dueno ? 'true' : 'false' %>"
+      data-fecha="<%= fechaAperturaTexto %>"
+      data-color="<%= look.color %>"
+      data-remate="<%= look.remate %>"
+      data-luces="<%= look.luces %>"
+      data-adornos="<%= look.adornos %>"
+      data-suelo="<%= look.suelo %>"
+    >
+      <div class="cargando-3d">Cargando el árbol 3D…</div>
+    </div>
+  </section>
+
+  <nav class="dock" aria-label="Acciones del árbol">
+    <button type="button" class="dock-boton" data-abrir-modal="modal-regalo">
+      <span aria-hidden="true">🎁</span> Regalo
+    </button>
+    <button type="button" class="dock-boton" data-abrir-modal="modal-dueno">
+      <span aria-hidden="true"><%= dueno ? '🎄' : '🔑' %></span>
+      <%= dueno ? 'Regalos' : 'Dueño' %>
+    </button>
+    <% if (mostrarCompartir) { %>
+      <button type="button" class="dock-boton" data-abrir-modal="modal-compartir">
+        <span aria-hidden="true">🔗</span> Compartir
+      </button>
+    <% } %>
+  </nav>
+</div>
+
+<!-- Regalo ------------------------------------------------------- -->
+<dialog
+  id="modal-regalo"
+  class="modal modal-abajo"
+  aria-labelledby="regalo-titulo"
+  <%= flash && flash.zona === 'regalos' ? 'data-abrir-auto' : '' %>
+>
+  <div class="modal-cabecera">
+    <h2 id="regalo-titulo">Deja un regalo</h2>
+    <button type="button" class="modal-cerrar" data-cerrar-modal aria-label="Cerrar">×</button>
+  </div>
+
+  <%- include('partials/flash', { zona: 'regalos' }) %>
+
+  <p class="panel-intro">
+    Escribe tu mensaje: el dueño verá tu nombre, pero no podrá leerlo hasta el
+    <%= fechaAperturaTexto %>. No verás los regalos de otras personas.
+  </p>
+
+  <form
+    id="form-regalo"
+    data-slug="<%= arbol.slug %>"
+    data-flash="<%= flash ? flash.tipo : '' %>"
+    action="/arbol/<%= arbol.slug %>/regalos"
+    method="post"
+    class="formulario"
+  >
+    <div class="campo">
+      <label for="de">Tu nombre</label>
+      <input id="de" name="de" type="text" maxlength="40" required placeholder="¿Quién envía el regalo?" autocomplete="name">
+    </div>
+    <div class="campo">
+      <label for="mensaje">Tu mensaje</label>
+      <textarea id="mensaje" name="mensaje" rows="4" maxlength="500" required placeholder="Escribe algo bonito…"></textarea>
+      <p class="ayuda">Máximo 500 caracteres.</p>
+    </div>
+    <button type="submit" class="boton boton-principal">Envolver mi regalo 🎁</button>
+  </form>
+
+  <div id="regalo-local" class="confirmacion-regalo" hidden>
+    <p class="confirmacion-titulo">🎁 Ya enviaste un regalo desde este navegador</p>
+    <p id="regalo-local-detalle" class="nota"></p>
+    <button type="button" id="btn-otro-regalo" class="boton boton-secundario">
+      Enviar otro mensaje
+    </button>
+  </div>
+</dialog>
+
+<!-- Dueño -------------------------------------------------------- -->
+<dialog
+  id="modal-dueno"
+  class="modal modal-abajo"
+  aria-labelledby="dueno-titulo"
+  <%= flash && flash.zona === 'abrir' ? 'data-abrir-auto' : '' %>
+>
+  <div class="modal-cabecera">
+    <h2 id="dueno-titulo"><%= dueno ? 'Tus regalos' : '¿Eres el dueño?' %></h2>
+    <button type="button" class="modal-cerrar" data-cerrar-modal aria-label="Cerrar">×</button>
+  </div>
+
+  <%- include('partials/flash', { zona: 'abrir' }) %>
+
+  <% if (dueno) { %>
+    <p class="panel-intro">
+      <% if (contenidoAbierto) { %>
+        Has entrado con tu clave. Ya puedes leer todos los mensajes y compartir
+        una captura de cada uno.
+      <% } else if (temporadaTerminada) { %>
+        La temporada de regalos de este árbol ya terminó.
+      <% } %>
+    </p>
+
+    <div class="mensajes" id="mensajes">
+      <% if (!arbol.regalos.length) { %>
+        <p class="vacio">Todavía no hay regalos bajo este árbol.</p>
+      <% } %>
+      <% arbol.regalos.forEach((regalo, indice) => { %>
+        <article
+          class="mensaje"
+          id="regalo-<%= indice %>"
+          data-de="<%= regalo.de %>"
+          data-arbol="<%= arbol.nombre %>"
+          data-fecha="<%= fechaAperturaTexto %>"
+          <% if (contenidoAbierto) { %>data-mensaje="<%= regalo.mensaje %>"<% } %>
+        >
+          <p class="mensaje-de">
+            <span aria-hidden="true">🎁</span>
+            De <strong><%= regalo.de %></strong>
+          </p>
+          <% if (contenidoAbierto) { %>
+            <p class="mensaje-texto"><%= regalo.mensaje %></p>
+            <button
+              type="button"
+              class="boton boton-pequeno boton-captura"
+              data-captura="regalo-<%= indice %>"
+            >
+              Compartir captura
+            </button>
+          <% } else { %>
+            <p class="mensaje-envuelto">Mensaje envuelto hasta el <%= fechaAperturaTexto %>.</p>
+          <% } %>
+        </article>
+      <% }) %>
+    </div>
+
+    <div class="acciones-dueno">
+      <button type="button" class="boton boton-secundario" data-abrir-modal="modal-personalizar">
+        Personalizar árbol ✦
+      </button>
+      <form action="/arbol/<%= arbol.slug %>/cerrar" method="post">
+        <button type="submit" class="boton boton-secundario">Salir</button>
+      </form>
+    </div>
+  <% } else { %>
+    <p class="panel-intro">
+      Entra con tu clave para ver quién te ha dejado regalos<% if (temporadaTerminada) { %>.
+      La temporada de regalos de este árbol ya terminó<% } else if (!puedeAbrirAhora) { %>.
+      Los mensajes se abren el <strong><%= fechaAperturaTexto %></strong> y se pueden ver hasta el 31 de diciembre<% } else { %> y leerlos<% } %>.
+    </p>
+
+    <form action="/arbol/<%= arbol.slug %>/abrir" method="post" class="formulario">
+      <div class="campo">
+        <label for="clave">Clave secreta</label>
+        <input
+          id="clave"
+          name="clave"
+          type="text"
+          placeholder="XXXX-XXXX"
+          autocomplete="one-time-code"
+          spellcheck="false"
+          autocapitalize="characters"
+          required
+        >
+      </div>
+      <button type="submit" class="boton boton-principal">Entrar con mi clave ✦</button>
+    </form>
+
+    <p class="nota">La clave no cambia el enlace ni el árbol.</p>
+  <% } %>
+</dialog>
+
+<!-- Personalizar ------------------------------------------------- -->
+<% if (dueno) { %>
+  <dialog
+    id="modal-personalizar"
+    class="modal modal-abajo modal-personalizar"
+    aria-labelledby="personalizar-titulo"
+    <%= flash && flash.zona === 'personalizar' ? 'data-abrir-auto' : '' %>
+  >
+    <div class="modal-cabecera">
+      <h2 id="personalizar-titulo">Personalizar árbol</h2>
+      <button type="button" class="modal-cerrar" data-cerrar-modal aria-label="Cerrar">×</button>
+    </div>
+
+    <%- include('partials/flash', { zona: 'personalizar' }) %>
+
+    <p class="panel-intro">
+      Elige cómo se ve tu árbol. Los cambios los verán todos los que entren en
+      tu enlace.
+    </p>
+
+    <form
+      action="/arbol/<%= arbol.slug %>/personalizar"
+      method="post"
+      class="formulario formulario-look"
+    >
+      <% Object.entries(opcionesLook).forEach(([campo, opciones]) => { %>
+        <fieldset class="grupo-opciones">
+          <legend><%= etiquetasLook[campo] %></legend>
+          <div class="opciones">
+            <% opciones.forEach((opcion) => { %>
+              <label class="opcion">
+                <input
+                  type="radio"
+                  name="<%= campo %>"
+                  value="<%= opcion.valor %>"
+                  <%= look[campo] === opcion.valor ? 'checked' : '' %>
+                >
+                <span class="opcion-cara">
+                  <% if (opcion.hex) { %>
+                    <span class="muestra-color" style="background: <%= opcion.hex %>"></span>
+                  <% } %>
+                  <%= opcion.etiqueta %>
+                </span>
+              </label>
+            <% }) %>
+          </div>
+        </fieldset>
+      <% }) %>
+
+      <button type="submit" class="boton boton-principal">Guardar cambios ✦</button>
+      <p class="ayuda">
+        Los cambios se previsualizan al instante; pulsa «Guardar cambios» para
+        fijarlos.
+      </p>
+    </form>
+  </dialog>
+<% } %>
+
+<!-- Compartir ---------------------------------------------------- -->
+<% if (mostrarCompartir) { %>
+  <dialog id="modal-compartir" class="modal modal-abajo" aria-labelledby="compartir-titulo">
+    <div class="modal-cabecera">
+      <h2 id="compartir-titulo">Comparte tu árbol</h2>
+      <button type="button" class="modal-cerrar" data-cerrar-modal aria-label="Cerrar">×</button>
+    </div>
+
+    <p class="panel-intro">
+      Quien tenga este enlace puede ver el árbol y dejar un regalo.
+    </p>
+    <div class="fila-copiar">
+      <input id="enlace-compartir" type="text" readonly value="<%= enlaceCompartir %>">
+      <button type="button" class="boton boton-pequeno" data-copiar="#enlace-compartir">Copiar</button>
+    </div>
+  </dialog>
+<% } %>
+
+<!-- Clave (una sola vez) ------------------------------------------ -->
+<% if (nuevaClave) { %>
+  <dialog
+    id="modal-clave"
+    class="modal modal-abajo"
+    aria-labelledby="clave-titulo"
+    data-abrir-auto
+    data-no-cerrar-fuera
+  >
+    <div class="modal-cabecera">
+      <h2 id="clave-titulo">¡Tu árbol está listo! 🎄</h2>
+      <button type="button" class="modal-cerrar" data-cerrar-modal aria-label="Cerrar">×</button>
+    </div>
+
+    <p>
+      Esta es tu <strong>clave secreta</strong>. <strong>Guárdala segura</strong>:
+      la necesitarás para abrir tus regalos. Solo se muestra una vez y
+      <strong>no la guardamos en tu navegador</strong>.
+    </p>
+
+    <div class="clave-grande">
+      <code id="clave-nueva"><%= nuevaClave %></code>
+    </div>
+    <div class="clave-acciones">
+      <button type="button" class="boton boton-pequeno boton-oscuro" data-copiar="#clave-nueva">Copiar clave</button>
+      <button
+        type="button"
+        class="boton boton-pequeno boton-oscuro"
+        data-captura-clave
+        data-fecha="<%= fechaAperturaTexto %>"
+        title="Descarga una imagen con tu clave"
+      >
+        📸 Guardar clave como imagen
+      </button>
+    </div>
+    <p class="nota">
+      Si la pierdes no podremos recuperarla: solo guardamos una versión cifrada.
+    </p>
+  </dialog>
+
+  <%# Solo guardamos en localStorage el enlace del árbol, nunca la clave. %>
+  <div
+    id="nuevo-arbol"
+    hidden
+    data-slug="<%= arbol.slug %>"
+    data-url="<%= enlaceCompartir %>"
+  ></div>
+<% } %>
+
+<script type="application/json" id="datos-regalos"><%- JSON.stringify(regalosMeta).replace(/</g, '\\u003c') %></script>
+
+<script type="importmap">
+  {
+    "imports": {
+      "three": "/vendor/three/three.module.js",
+      "three/addons/": "/vendor/three/addons/"
+    }
+  }
+</script>
+<script type="module" src="/js/arbol3d.js"></script>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+<%
+  const baseSeo = typeof baseUrl !== 'undefined' ? baseUrl : '';
+  const rutaSeo = typeof rutaActual !== 'undefined' ? rutaActual : '/';
+  const seoTitleFinal = typeof seoTitulo !== 'undefined' && seoTitulo ? seoTitulo : titulo;
+  const seoDescriptionFinal =
+    typeof seoDescripcion !== 'undefined' && seoDescripcion
+      ? seoDescripcion
+      : 'Crea tu árbol de Navidad, comparte el enlace y recibe mensajes envueltos como regalos. Se abren el 25 de diciembre con tu clave.';
+  const seoUrlFinal = typeof seoUrl !== 'undefined' && seoUrl ? seoUrl : `${baseSeo}${rutaSeo}`;
+  const seoImageFinal = `${baseSeo}/og-image.png`;
+%>
+  <title><%= seoTitleFinal %> · Árbol de Regalos</title>
+  <meta name="description" content="<%= seoDescriptionFinal %>">
+  <link rel="canonical" href="<%= seoUrlFinal %>">
+  <% if (typeof noindex !== 'undefined' && noindex) { %>
+    <meta name="robots" content="noindex, nofollow">
+  <% } %>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Árbol de Regalos">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="<%= seoTitleFinal %>">
+  <meta property="og:description" content="<%= seoDescriptionFinal %>">
+  <meta property="og:url" content="<%= seoUrlFinal %>">
+  <meta property="og:image" content="<%= seoImageFinal %>">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Árbol de Navidad con regalos">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="<%= seoTitleFinal %>">
+  <meta name="twitter:description" content="<%= seoDescriptionFinal %>">
+  <meta name="twitter:image" content="<%= seoImageFinal %>">
+  <meta name="theme-color" content="#050d0a">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/estilos.css">
+  <script src="/js/almacen.js" defer></script>
+  <script src="/js/portada.js" defer></script>
+  <script src="/js/ui.js" defer></script>
+</head>
+<body class="<%= typeof esHome !== 'undefined' && esHome ? 'pagina-home' : (typeof esArbol !== 'undefined' && esArbol ? 'pagina-arbol' : '') %>">
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <a class="marca" href="/">
+      <span class="marca-estrella" aria-hidden="true">✦</span>
+      Árbol de Regalos
+    </a>
+    <nav class="nav" aria-label="Navegación principal">
+      <% if (typeof esHome !== 'undefined' && esHome) { %>
+        <button
+          type="button"
+          class="nav-icono"
+          data-abrir-modal="modal-como"
+          aria-label="¿Cómo funciona?"
+          title="¿Cómo funciona?"
+        >
+          ?
+        </button>
+      <% } %>
+    </nav>
+  </header>
+
+  <main id="contenido" class="contenido">

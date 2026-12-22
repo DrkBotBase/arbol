@@ -1,0 +1,5 @@
+<% if (flash && (flash.zona || 'abrir') === zona) { %>
+  <div class="alerta alerta-<%= flash.tipo %>" role="<%= flash.tipo === 'error' ? 'alert' : 'status' %>">
+    <p><%= flash.mensaje %></p>
+  </div>
+<% } %>
