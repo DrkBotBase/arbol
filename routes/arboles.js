@@ -29,6 +29,12 @@ const MAX_REGALOS = 300;
 const NOMBRE_VALIDO = /^[\p{L} ]{3,40}$/u;
 const AVISO_PAUSA =
   'La creación de árboles está en pausa del 26 al 31 de diciembre. Vuelve a partir del 1 de enero.';
+const SEO_PRODUCTO = {
+  titulo: 'Árbol de Regalos',
+  seoTitulo: 'Árbol de Regalos',
+  seoDescripcion:
+    'Crea tu árbol de Navidad, comparte el enlace y recibe mensajes envueltos como regalos. Se abren el 25 de diciembre.',
+};
 
 function limpiar(valor) {
   return typeof valor === 'string' ? valor.trim() : '';
@@ -55,12 +61,17 @@ function noEncontrado(res) {
 }
 
 router.get('/', (req, res) => {
-  res.render('index', {
-    titulo: 'Crea tu árbol',
+  res.render('index', { titulo: 'Tarjetas para regalar', esHome: true });
+});
+
+// Vista propia del producto Árbol de Regalos.
+router.get('/arbol', (req, res) => {
+  res.render('producto-arbol', {
+    ...SEO_PRODUCTO,
     errores: [],
     valores: {},
     creacionCerrada: !puedeCrearArbol(),
-    esHome: true,
+    esProducto: true,
   });
 });
 
@@ -69,12 +80,12 @@ router.post('/arboles', async (req, res, next) => {
     const nombre = limpiar(req.body.nombre).replace(/\s+/g, ' ');
 
     if (!puedeCrearArbol()) {
-      return res.status(403).render('index', {
-        titulo: 'Crea tu árbol',
+      return res.status(403).render('producto-arbol', {
+        ...SEO_PRODUCTO,
         errores: [AVISO_PAUSA],
         valores: { nombre },
         creacionCerrada: true,
-        esHome: true,
+        esProducto: true,
       });
     }
 
@@ -86,12 +97,12 @@ router.post('/arboles', async (req, res, next) => {
       );
     }
     if (errores.length) {
-      return res.status(422).render('index', {
-        titulo: 'Crea tu árbol',
+      return res.status(422).render('producto-arbol', {
+        ...SEO_PRODUCTO,
         errores,
         valores: { nombre },
         creacionCerrada: false,
-        esHome: true,
+        esProducto: true,
       });
     }
 

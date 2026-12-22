@@ -1,0 +1,131 @@
+<%- include('partials/head') %>
+
+<section class="hero landing">
+  <div class="hero-arte" aria-hidden="true">
+    <div
+      class="escena escena-demo"
+      id="escena"
+      data-demo="true"
+      data-abierto="false"
+      data-dueno="false"
+      data-slug=""
+      data-fecha="25 de diciembre"
+      data-color="pino"
+      data-remate="estrella"
+      data-luces="colores"
+      data-adornos="clasicos"
+      data-suelo="nieve"
+    >
+      <div class="cargando-3d">Cargando el árbol 3D…</div>
+    </div>
+  </div>
+
+  <div class="hero-texto">
+    <p class="eyebrow">Producto de temporada</p>
+    <h1 class="titulo-producto">Árbol de Regalos</h1>
+    <p class="lead">
+      Crea tu árbol, comparte el enlace y recibe mensajes envueltos
+      como regalos. Se abren el <strong>25 de diciembre</strong>.
+    </p>
+
+    <div id="crear-zona" class="crear-zona">
+      <% if (errores && errores.length) { %>
+        <div class="alerta alerta-error" role="alert">
+          <p>Revisa esto:</p>
+          <ul>
+            <% errores.forEach((error) => { %>
+              <li><%= error %></li>
+            <% }) %>
+          </ul>
+        </div>
+      <% } %>
+
+      <% if (creacionCerrada) { %>
+        <div class="aviso-temporada">
+          <p class="aviso-temporada-titulo">El árbol está descansando 🌙</p>
+          <p>
+            Del 26 al 31 de diciembre no se crean árboles. Vuelve a partir del
+            1 de enero.
+          </p>
+        </div>
+      <% } else { %>
+        <button
+          type="button"
+          id="btn-crear"
+          class="boton boton-principal boton-grande"
+          <%= errores && errores.length ? 'hidden' : '' %>
+        >
+          Crea tu árbol ✦
+        </button>
+
+        <form
+          id="form-crear"
+          action="/arboles"
+          method="post"
+          class="formulario formulario-portada"
+          <%= errores && errores.length ? '' : 'hidden' %>
+        >
+          <div class="campo">
+            <label for="nombre">¿Cómo te llamas?</label>
+            <input
+              id="nombre"
+              name="nombre"
+              type="text"
+              minlength="3"
+              maxlength="40"
+              required
+              autocomplete="name"
+              placeholder="Tu nombre"
+              value="<%= valores && valores.nombre ? valores.nombre : '' %>"
+            >
+            <p class="ayuda">Entre 3 y 40 caracteres: solo letras y espacios.</p>
+          </div>
+          <button type="submit" class="boton boton-secundario">Crear mi árbol</button>
+        </form>
+      <% } %>
+    </div>
+
+    <div id="ya-creado" class="ya-creado" hidden>
+      <a id="mi-arbol-link" class="boton boton-principal boton-grande" href="#">Ver mi árbol</a>
+    </div>
+  </div>
+</section>
+
+<dialog id="modal-como" class="modal" aria-labelledby="como-titulo">
+  <div class="modal-cabecera">
+    <h2 id="como-titulo">¿Cómo funciona?</h2>
+    <button type="button" class="modal-cerrar" data-cerrar-modal aria-label="Cerrar">×</button>
+  </div>
+
+  <div class="tarjetas-info">
+    <article class="info">
+      <span class="info-icono" aria-hidden="true">🌲</span>
+      <h3>Crea tu árbol</h3>
+      <p>Pon tu nombre y recibe tu enlace para compartir y una clave secreta.</p>
+    </article>
+    <article class="info">
+      <span class="info-icono" aria-hidden="true">🎁</span>
+      <h3>Comparte el enlace</h3>
+      <p>Cada persona deja su mensaje-regalo sin poder ver los de los demás.</p>
+    </article>
+    <article class="info">
+      <span class="info-icono" aria-hidden="true">🔑</span>
+      <h3>Ábrelos el 25</h3>
+      <p>Con tu clave verás quién te escribió; el 25, también lo que te dijo.</p>
+    </article>
+  </div>
+</dialog>
+
+<script type="application/json" id="datos-regalos">[{"i":0},{"i":1},{"i":2},{"i":3},{"i":4},{"i":5},{"i":6},{"i":7},{"i":8},{"i":9}]</script>
+
+<script type="importmap">
+  {
+    "imports": {
+      "three": "/vendor/three/three.module.js",
+      "three/addons/": "/vendor/three/addons/"
+    }
+  }
+</script>
+<script type="module" src="/js/arbol3d.js"></script>
+
+<%- include('partials/footer') %>

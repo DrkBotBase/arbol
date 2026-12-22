@@ -10,18 +10,18 @@
   const seoDescriptionFinal =
     typeof seoDescripcion !== 'undefined' && seoDescripcion
       ? seoDescripcion
-      : 'Crea tu árbol de Navidad, comparte el enlace y recibe mensajes envueltos como regalos. Se abren el 25 de diciembre con tu clave.';
+      : 'Tarjetas para regalar: crea tu Árbol de Regalos de Navidad y muy pronto más productos.';
   const seoUrlFinal = typeof seoUrl !== 'undefined' && seoUrl ? seoUrl : `${baseSeo}${rutaSeo}`;
   const seoImageFinal = `${baseSeo}/og-image.png`;
 %>
-  <title><%= seoTitleFinal %> · Árbol de Regalos</title>
+  <title><%= seoTitleFinal %> · MEJV Tarjetas</title>
   <meta name="description" content="<%= seoDescriptionFinal %>">
   <link rel="canonical" href="<%= seoUrlFinal %>">
   <% if (typeof noindex !== 'undefined' && noindex) { %>
     <meta name="robots" content="noindex, nofollow">
   <% } %>
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Árbol de Regalos">
+  <meta property="og:site_name" content="MEJV Tarjetas">
   <meta property="og:locale" content="es_ES">
   <meta property="og:title" content="<%= seoTitleFinal %>">
   <meta property="og:description" content="<%= seoDescriptionFinal %>">
@@ -44,16 +44,16 @@
   <script src="/js/portada.js" defer></script>
   <script src="/js/ui.js" defer></script>
 </head>
-<body class="<%= typeof esHome !== 'undefined' && esHome ? 'pagina-home' : (typeof esArbol !== 'undefined' && esArbol ? 'pagina-arbol' : '') %>">
+<body class="<%= typeof esProducto !== 'undefined' && esProducto ? 'pagina-home' : (typeof esArbol !== 'undefined' && esArbol ? 'pagina-arbol' : '') %>">
   <a class="saltar" href="#contenido">Saltar al contenido</a>
 
   <header class="cabecera">
     <a class="marca" href="/">
       <span class="marca-estrella" aria-hidden="true">✦</span>
-      Árbol de Regalos
+      MEJV Tarjetas
     </a>
     <nav class="nav" aria-label="Navegación principal">
-      <% if (typeof esHome !== 'undefined' && esHome) { %>
+      <% if ((typeof esHome !== 'undefined' && esHome) || (typeof esProducto !== 'undefined' && esProducto)) { %>
         <button
           type="button"
           class="nav-icono"
