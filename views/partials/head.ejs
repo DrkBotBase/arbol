@@ -12,7 +12,10 @@
       ? seoDescripcion
       : 'Tarjetas para regalar: crea tu Árbol de Regalos de Navidad y muy pronto más productos.';
   const seoUrlFinal = typeof seoUrl !== 'undefined' && seoUrl ? seoUrl : `${baseSeo}${rutaSeo}`;
-  const seoImageFinal = `${baseSeo}/og-image.png`;
+  const seoImageFinal =
+    typeof seoImagen !== 'undefined' && seoImagen
+      ? `${baseSeo}${seoImagen}`
+      : `${baseSeo}/og-image.png`;
 %>
   <title><%= seoTitleFinal %> · MEJV Tarjetas</title>
   <meta name="description" content="<%= seoDescriptionFinal %>">

@@ -1,0 +1,33 @@
+<%- include('../partials/head') %>
+
+<div class="tarjeta-publica">
+  <% if (nueva) { %>
+    <div class="banner-nueva">
+      <p>Tu felicitación está lista.</p>
+      <p class="nota">Copia el enlace y envíalo a quien quieras.</p>
+    </div>
+  <% } %>
+
+  <%- include('partials/tarjeta-preview', {
+    plantilla,
+    tarjeta,
+    grande: true,
+  }) %>
+
+  <div class="tarjeta-acciones">
+    <input id="enlace-tarjeta" type="text" readonly value="<%= urlTarjeta %>">
+    <button type="button" class="boton boton-pequeno" data-copiar="#enlace-tarjeta">Copiar enlace</button>
+    <a
+      class="boton boton-pequeno boton-whatsapp"
+      href="<%= whatsappUrl %>"
+      target="_blank"
+      rel="noopener noreferrer"
+    >WhatsApp</a>
+  </div>
+
+  <p class="crear-mia">
+    <a href="/felicitaciones">Crear mi propia tarjeta →</a>
+  </p>
+</div>
+
+<%- include('../partials/footer') %>

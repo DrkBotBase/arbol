@@ -1,0 +1,121 @@
+<%- include('../partials/head') %>
+
+<div class="editor">
+  <a class="volver" href="/felicitaciones">← Todas las plantillas</a>
+
+  <div class="editor-grid">
+    <div class="editor-preview">
+      <%- include('partials/tarjeta-preview', {
+        plantilla,
+        tarjeta: valores,
+        grande: true,
+      }) %>
+    </div>
+
+    <form
+      action="/felicitaciones/crear"
+      method="post"
+      class="editor-form"
+    >
+      <input type="hidden" name="plantilla" value="<%= plantilla.id %>">
+
+      <% if (errores && errores.length) { %>
+        <div class="alerta alerta-error" role="alert">
+          <p>Revisa esto:</p>
+          <ul>
+            <% errores.forEach((error) => { %>
+              <li><%= error %></li>
+            <% }) %>
+          </ul>
+        </div>
+      <% } %>
+
+      <div class="campo">
+        <label for="para">Para <span class="opcional">(opcional)</span></label>
+        <input
+          id="para"
+          name="para"
+          type="text"
+          maxlength="40"
+          placeholder="¿A quién va dirigida?"
+          value="<%= valores.para %>"
+        >
+      </div>
+
+      <div class="campo">
+        <label for="titulo">Título</label>
+        <input
+          id="titulo"
+          name="titulo"
+          type="text"
+          required
+          maxlength="<%= plantilla.limiteTitulo %>"
+          value="<%= valores.titulo %>"
+        >
+        <p class="ayuda">
+          <span data-contador="titulo">0</span>/<%= plantilla.limiteTitulo %>
+        </p>
+      </div>
+
+      <div class="campo">
+        <label for="mensaje">Mensaje</label>
+        <textarea
+          id="mensaje"
+          name="mensaje"
+          rows="5"
+          required
+          maxlength="<%= plantilla.limiteMensaje %>"
+        ><%= valores.mensaje %></textarea>
+        <p class="ayuda">
+          <span data-contador="mensaje">0</span>/<%= plantilla.limiteMensaje %>
+        </p>
+      </div>
+
+      <div class="campo">
+        <label for="de">Firma <span class="opcional">(opcional)</span></label>
+        <input
+          id="de"
+          name="de"
+          type="text"
+          maxlength="40"
+          placeholder="¿Quién la envía?"
+          value="<%= valores.de %>"
+        >
+      </div>
+
+      <fieldset class="grupo-opciones">
+        <legend>Paleta</legend>
+        <div class="opciones">
+          <% [['original', 'Original'], ['calida', 'Cálida'], ['fria', 'Fría']].forEach(([valor, etiqueta]) => { %>
+            <label class="opcion">
+              <input
+                type="radio"
+                name="paleta"
+                value="<%= valor %>"
+                <%= valores.paleta === valor ? 'checked' : '' %>
+              >
+              <span class="opcion-cara"><%= etiqueta %></span>
+            </label>
+          <% }) %>
+        </div>
+      </fieldset>
+
+      <label class="check">
+        <input
+          id="animacion"
+          type="checkbox"
+          name="animacion"
+          value="1"
+          <%= valores.animacion ? 'checked' : '' %>
+        >
+        Animación al abrir
+      </label>
+
+      <button type="submit" class="boton boton-principal">Generar enlace ✦</button>
+    </form>
+  </div>
+</div>
+
+<script src="/js/felicitaciones.js" defer></script>
+
+<%- include('../partials/footer') %>

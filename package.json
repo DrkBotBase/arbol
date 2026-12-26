@@ -1,14 +1,14 @@
 {
   "name": "arbol-de-regalos",
   "version": "1.0.0",
-  "description": "Cada persona crea su árbol de Navidad, comparte un enlace y recibe mensajes envueltos como regalos que solo se abren el 26 de diciembre con su clave.",
+  "description": "Cada persona crea su árbol de Navidad, comparte un enlace y recibe mensajes envueltos como regalos que solo se abren el 25 de diciembre con su clave.",
   "private": true,
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",
     "test": "node --test",
-    "check": "node --check server.js && node --check routes/arboles.js && node --check lib/claves.js && node --check lib/fechas.js && node --check lib/intentos.js && node --check lib/limpieza.js && node --check lib/look.js && node --check models/Arbol.js"
+    "check": "node --check server.js && node --check routes/arboles.js && node --check routes/felicitaciones.js && node --check data/plantillas.js && node --check lib/claves.js && node --check lib/fechas.js && node --check lib/intentos.js && node --check lib/limpieza.js && node --check lib/limite.js && node --check lib/look.js && node --check models/Arbol.js && node --check models/Felicitacion.js"
   },
   "engines": {
     "node": ">=18"
@@ -19,6 +19,7 @@
     "ejs": "^3.1.10",
     "express": "^4.21.2",
     "express-session": "^1.18.1",
+    "moment-timezone": "^0.5.48",
     "mongoose": "^8.9.5"
   }
 }

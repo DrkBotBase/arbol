@@ -1,0 +1,65 @@
+<%- include('../partials/head') %>
+
+<div class="galeria">
+  <a class="volver" href="/">← MEJV Tarjetas</a>
+
+  <header class="galeria-hero">
+    <p class="eyebrow">Felicitaciones</p>
+    <h1>Una tarjeta para cada motivo.</h1>
+    <p class="lead">
+      Elige un diseño, escribe tu mensaje y comparte el enlace. Sin registro y
+      sin complicaciones.
+    </p>
+  </header>
+
+  <nav class="filtros" aria-label="Filtrar por categoría">
+    <a
+      class="filtro <%= categoriaActiva === 'todas' ? 'activo' : '' %>"
+      href="/felicitaciones"
+    >Todas</a>
+    <% categorias.forEach((categoria) => { %>
+      <a
+        class="filtro <%= categoriaActiva === categoria.id ? 'activo' : '' %>"
+        href="/felicitaciones?categoria=<%= categoria.id %>"
+      ><%= categoria.nombre %></a>
+    <% }) %>
+  </nav>
+
+  <section aria-label="Plantillas">
+    <div class="plantillas-grid">
+      <% plantillas.forEach((plantilla) => { %>
+        <article class="plantilla-card">
+          <a
+            href="/felicitaciones/crear/<%= plantilla.id %>"
+            aria-label="Crear <%= plantilla.nombre %>"
+          >
+            <div class="plantilla-mini">
+              <%- include('partials/tarjeta-preview', {
+                plantilla,
+                tarjeta: {
+                  para: '',
+                  titulo: plantilla.ejemplo.titulo,
+                  mensaje: plantilla.ejemplo.mensaje,
+                  de: 'Con cariño',
+                  paleta: 'original',
+                  animacion: false,
+                },
+                grande: false,
+              }) %>
+            </div>
+            <div class="plantilla-info">
+              <span class="plantilla-cat"><%= plantilla.categoriaNombre %></span>
+              <h2><%= plantilla.estiloNombre %></h2>
+            </div>
+          </a>
+        </article>
+      <% }) %>
+    </div>
+
+    <% if (!plantillas.length) { %>
+      <p class="vacio">No hay plantillas en esta categoría.</p>
+    <% } %>
+  </section>
+</div>
+
+<%- include('../partials/footer') %>

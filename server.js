@@ -6,7 +6,9 @@ const session = require('express-session');
 const mongoose = require('mongoose');
 
 const arbolesRouter = require('./routes/arboles');
+const felicitacionesRouter = require('./routes/felicitaciones');
 const { programarLimpieza } = require('./lib/limpieza');
+const { anioActual } = require('./lib/fechas');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -42,13 +44,14 @@ app.use(
 );
 
 app.use((req, res, next) => {
-  res.locals.anio = new Date().getFullYear();
+  res.locals.anio = anioActual();
   res.locals.baseUrl = `${req.protocol}://${req.get('host')}`;
   res.locals.rutaActual = req.originalUrl.split('?')[0];
   next();
 });
 
 app.use('/', arbolesRouter);
+app.use('/', felicitacionesRouter);
 
 app.get('/ping', (req, res) => {
   res.send('Pong');

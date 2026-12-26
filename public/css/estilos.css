@@ -1541,6 +1541,449 @@ a.producto-card:hover {
   color: var(--dorado-claro);
 }
 
+/* Felicitaciones --------------------------------------------- */
+
+.galeria {
+  padding: 24px 0 40px;
+}
+
+.volver {
+  display: inline-block;
+  margin-bottom: 18px;
+  color: var(--texto-suave);
+  font-size: 0.82rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.volver:hover {
+  color: var(--dorado-claro);
+}
+
+.galeria-hero {
+  max-width: 720px;
+  padding-bottom: 10px;
+}
+
+.galeria-hero h1 {
+  font-size: clamp(2.6rem, 7vw, 5rem);
+  letter-spacing: -0.03em;
+}
+
+.galeria-hero .lead {
+  margin-top: 16px;
+}
+
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 26px 0;
+}
+
+.filtro {
+  padding: 8px 14px;
+  border: 1px solid var(--linea);
+  border-radius: 999px;
+  color: var(--texto-suave);
+  font-size: 0.8rem;
+  text-decoration: none;
+  transition: border-color 0.18s ease, color 0.18s ease,
+    background-color 0.18s ease;
+}
+
+.filtro:hover {
+  border-color: var(--linea-fuerte);
+  color: var(--crema);
+}
+
+.filtro.activo {
+  border-color: var(--dorado);
+  background: rgba(233, 196, 106, 0.1);
+  color: var(--dorado-claro);
+}
+
+.plantillas-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.plantilla-card a {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.plantilla-mini {
+  border-radius: 18px;
+  overflow: hidden;
+  transition: transform 0.2s ease;
+}
+
+.plantilla-card a:hover .plantilla-mini {
+  transform: translateY(-3px);
+}
+
+.plantilla-mini .tarjeta-feliz {
+  min-height: 250px;
+  padding: 22px;
+  border-radius: 18px;
+}
+
+.plantilla-mini .tf-titulo {
+  font-size: 1.45rem;
+}
+
+.plantilla-mini .tf-mensaje {
+  font-size: 0.78rem;
+}
+
+.plantilla-mini .tf-para {
+  font-size: 0.58rem;
+}
+
+.plantilla-mini .tf-firma {
+  font-size: 0.68rem;
+}
+
+.plantilla-info {
+  padding: 12px 2px 0;
+}
+
+.plantilla-cat {
+  color: var(--texto-suave);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.plantilla-info h2 {
+  margin-top: 2px;
+  font-family: var(--fuente-texto);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* Tarjeta */
+
+.tarjeta-feliz {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 420px;
+  padding: clamp(26px, 5vw, 52px);
+  border: 1px solid var(--tf-borde);
+  border-radius: 26px;
+  background: var(--tf-fondo);
+  color: var(--tf-texto);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.tarjeta-feliz--grande {
+  min-height: min(58vh, 540px);
+}
+
+.tf-contenido {
+  position: relative;
+  z-index: 2;
+  max-width: 36ch;
+}
+
+.tf-para {
+  margin-bottom: 14px;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+.tf-titulo {
+  margin-bottom: 14px;
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  line-height: 1;
+  color: var(--tf-texto);
+  overflow-wrap: anywhere;
+}
+
+.tf-mensaje {
+  margin: 0;
+  font-size: clamp(1rem, 1.6vw, 1.18rem);
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.tf-firma {
+  margin-top: 20px;
+  font-style: italic;
+  opacity: 0.8;
+}
+
+.tarjeta-feliz.tf-tipo-serif .tf-titulo,
+.tarjeta-feliz.tf-tipo-serif .tf-mensaje,
+.tarjeta-feliz.tf-tipo-serif .tf-firma {
+  font-family: var(--fuente-titulos);
+}
+
+.tarjeta-feliz.tf-tipo-sans .tf-titulo,
+.tarjeta-feliz.tf-tipo-sans .tf-mensaje {
+  font-family: var(--fuente-texto);
+}
+
+.tarjeta-feliz[data-paleta="calida"] {
+  --tf-acento: #ffb703;
+}
+
+.tarjeta-feliz[data-paleta="fria"] {
+  --tf-acento: #7fb69a;
+}
+
+/* Decoración */
+
+.tf-deco {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.tf-deco span {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  opacity: 0.55;
+}
+
+.tf-deco span:nth-child(1) { left: 7%; top: 10%; }
+.tf-deco span:nth-child(2) { left: 86%; top: 16%; width: 9px; height: 9px; }
+.tf-deco span:nth-child(3) { left: 18%; top: 76%; width: 14px; height: 14px; }
+.tf-deco span:nth-child(4) { left: 72%; top: 82%; }
+.tf-deco span:nth-child(5) { left: 46%; top: 7%; width: 8px; height: 8px; }
+.tf-deco span:nth-child(6) { left: 92%; top: 52%; width: 10px; height: 10px; }
+.tf-deco span:nth-child(7) { left: 4%; top: 46%; width: 8px; height: 8px; }
+.tf-deco span:nth-child(8) { left: 60%; top: 34%; width: 7px; height: 7px; }
+.tf-deco span:nth-child(9) { left: 33%; top: 92%; width: 9px; height: 9px; }
+.tf-deco span:nth-child(10) { left: 80%; top: 68%; width: 11px; height: 11px; }
+
+.tf-deco--confeti span {
+  background: var(--tf-acento);
+  transform: rotate(28deg);
+}
+
+.tf-deco--nieve span {
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.tf-deco--corazones span {
+  background: var(--tf-acento);
+  clip-path: polygon(50% 100%, 0 45%, 0 18%, 24% 0, 50% 20%, 76% 0, 100% 18%, 100% 45%);
+}
+
+.tf-deco--hojas span {
+  background: var(--tf-acento);
+  border-radius: 0 100% 0 100%;
+  transform: rotate(-20deg);
+}
+
+.tf-deco--destellos span {
+  background: var(--tf-acento);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+}
+
+.tf-deco--flores span {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 0 22%, var(--tf-acento) 23% 58%, transparent 59%);
+}
+
+/* Animación */
+
+.tf-animada .tf-contenido {
+  animation: tfEntrada 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.tf-animada .tf-deco span {
+  animation: tfCaer 4.5s linear infinite;
+}
+
+.tf-animada .tf-deco span:nth-child(2n) {
+  animation-delay: 0.8s;
+}
+
+.tf-animada .tf-deco span:nth-child(3n) {
+  animation-delay: 1.6s;
+}
+
+@keyframes tfEntrada {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes tfCaer {
+  0% {
+    transform: translateY(-30px) rotate(0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translateY(90px) rotate(140deg);
+    opacity: 0;
+  }
+}
+
+/* Editor */
+
+.editor {
+  padding: 24px 0 44px;
+}
+
+.editor-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(20px, 4vw, 40px);
+  align-items: start;
+}
+
+.editor-preview {
+  position: sticky;
+  top: 20px;
+}
+
+.editor-form {
+  display: grid;
+  gap: 18px;
+}
+
+.opcional {
+  color: var(--texto-suave);
+  font-size: 0.72rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--texto-suave);
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.check input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--dorado);
+}
+
+.editor-form .boton {
+  justify-self: start;
+}
+
+/* Tarjeta pública */
+
+.tarjeta-publica {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 28px 0 54px;
+}
+
+.banner-nueva {
+  margin-bottom: 18px;
+  padding: 16px 18px;
+  border: 1px solid rgba(233, 196, 106, 0.45);
+  border-radius: 14px;
+  background: rgba(233, 196, 106, 0.08);
+}
+
+.banner-nueva p {
+  margin: 0;
+  color: var(--dorado-claro);
+  font-weight: 500;
+}
+
+.banner-nueva .nota {
+  margin-top: 2px;
+  font-weight: 400;
+}
+
+.tarjeta-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-top: 18px;
+}
+
+.tarjeta-acciones input {
+  flex: 1;
+  min-width: 240px;
+}
+
+.boton-whatsapp {
+  background: #1f8a4c;
+  color: #ffffff;
+}
+
+.boton-whatsapp:hover {
+  background: #25a35a;
+}
+
+.crear-mia {
+  margin-top: 20px;
+  font-size: 0.85rem;
+}
+
+.crear-mia a {
+  color: var(--texto-suave);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.crear-mia a:hover {
+  color: var(--dorado-claro);
+}
+
+@media (max-width: 900px) {
+  .plantillas-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .editor-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .editor-preview {
+    position: static;
+  }
+}
+
+@media (max-width: 560px) {
+  .plantillas-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tarjeta-publica {
+    padding-top: 16px;
+  }
+
+  .tarjeta-feliz--grande {
+    min-height: 420px;
+  }
+}
+
 /* Responsive -------------------------------------------------- */
 
 @media (max-width: 900px) {

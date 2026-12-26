@@ -1,0 +1,27 @@
+<%
+  const datos = tarjeta || {};
+  const para = datos.para || '';
+  const titulo = datos.titulo || 'Tu título aquí';
+  const mensaje = datos.mensaje || 'Escribe tu mensaje…';
+  const de = datos.de || '';
+  const paleta = datos.paleta || 'original';
+  const animacion = Boolean(datos.animacion);
+  const esGrande = typeof grande !== 'undefined' && grande;
+%>
+<article
+  class="tarjeta-feliz tf-tipo-<%= plantilla.tipografia %> <%= animacion ? 'tf-animada' : '' %> <%= esGrande ? 'tarjeta-feliz--grande' : '' %>"
+  style="--tf-fondo: <%= plantilla.tema.fondo %>; --tf-texto: <%= plantilla.tema.texto %>; --tf-acento: <%= plantilla.tema.acento %>; --tf-borde: <%= plantilla.tema.borde %>;"
+  data-paleta="<%= paleta %>"
+  data-tf-preview
+>
+  <div class="tf-deco tf-deco--<%= plantilla.decoracion %>" aria-hidden="true">
+    <% for (let i = 0; i < 10; i += 1) { %><span></span><% } %>
+  </div>
+
+  <div class="tf-contenido">
+    <p class="tf-para" data-tf="para"><%= para ? `Para ${para}` : 'Para ti' %></p>
+    <h2 class="tf-titulo" data-tf="titulo"><%= titulo %></h2>
+    <p class="tf-mensaje" data-tf="mensaje"><%= mensaje %></p>
+    <p class="tf-firma" data-tf="firma" <%= de ? '' : 'hidden' %>><%= de ? `— ${de}` : '' %></p>
+  </div>
+</article>

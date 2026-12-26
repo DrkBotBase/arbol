@@ -52,7 +52,7 @@ de datos. `localStorage` tampoco se comparte entre personas ni dispositivos.
 - Los mensajes de un árbol se pueden leer **del 25 al 31 de diciembre**.
 - El 1 de enero se limpian de MongoDB los árboles creados antes de ese día
   (la temporada anterior). Los árboles nuevos no se tocan.
-- La hora que cuenta es la del servidor.
+- La hora que cuenta es la de **Colombia (`America/Bogota`)**, sin importar la zona horaria del servidor, usando `moment-timezone`.
 
 ## Personalización
 
@@ -65,6 +65,15 @@ El dueño, después de entrar con su clave, puede cambiar desde el panel “Pers
 - **Suelo**: nieve, madera o césped.
 
 Se guarda en el campo `look` del árbol en MongoDB. Los cambios se previsualizan al instante en el árbol 3D y se fijan al pulsar “Guardar cambios”. Los visitantes ven el resultado, pero no pueden cambiarlo.
+
+## Felicitaciones
+
+- **18 plantillas** (6 categorías × 3 estilos) definidas en `data/plantillas.js`.
+- Galería filtrable en `/felicitaciones`.
+- Editor con vista previa en vivo en `/felicitaciones/crear/:templateId`.
+- Tarjeta pública en `/t/:slug`, con Open Graph, copiar enlace y compartir por WhatsApp.
+- Límite de creación: **4 tarjetas cada 10 minutos por IP**.
+- Las felicitaciones no se borran con la limpieza anual de los árboles.
 
 ## Stack
 
@@ -109,20 +118,26 @@ npm run dev
 ```
 server.js               arranque de Express y conexión a MongoDB
 routes/arboles.js       crear árbol, verlo, dejar regalos y entrar como dueño
+routes/felicitaciones.js galería, editor, creación y tarjeta pública
 models/Arbol.js         esquema Mongoose (árbol, clave y regalos)
+models/Felicitacion.js  esquema de las felicitaciones
+data/plantillas.js      18 plantillas generadas desde categorías y estilos
 lib/claves.js           generación y normalización de claves y slugs
 lib/fechas.js           fechas de la temporada y su comprobación
 lib/intentos.js         límite de intentos de clave por IP
 lib/limpieza.js         borrado de temporadas anteriores
+lib/limite.js           rate limit de creación por IP
 lib/look.js             opciones y validación de la personalización del árbol
 views/                  plantillas EJS
 public/css/estilos.css  estilos
-public/og-image.png    imagen para Open Graph y Twitter
+public/og-image.png     imagen para Open Graph y Twitter
+public/og-felicitaciones.png  imagen OG de Felicitaciones
 public/js/almacen.js    helpers de localStorage
-public/js/portada.js    CTA y "ya creaste tu árbol"
+public/js/portada.js    CTA, modales y "ya creaste tu árbol"
 public/js/arbol3d.js    escena Three.js
+public/js/felicitaciones.js  vista previa del editor de tarjetas
 public/js/ui.js         copiar, capturas en canvas y estado local
-test/                   tests de claves, fechas e integración de rutas
+test/                   tests de claves, fechas, look, límites e integración
 ```
 
 ## Privacidad y seguridad
